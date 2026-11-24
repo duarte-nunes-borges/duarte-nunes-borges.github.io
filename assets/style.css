@@ -457,3 +457,116 @@ button { font: inherit; color: inherit; }
 .vtile span { position: absolute; left: 10px; bottom: 10px; font-size: 13px; font-weight: 600; padding: 4px 9px; border-radius: 6px; background: rgba(10,11,14,.78); color: #fff; }
 .pvideo { width: 100%; border-radius: 12px; margin-top: 22px; background: #000; box-shadow: 0 16px 40px rgba(17,19,24,.14); }
 @media (prefers-reduced-motion: reduce) { .vtile video { display: none; } .vtile { background: url(video/raven-soul-poster.jpg) center/cover; } }
+
+/* ==========================================================================
+   Hero v5: dark stage, name on one line, a calm glow, a reel of the six projects.
+   Motion stays short or very slow; nothing follows the pointer, no colour flashing.
+   ========================================================================== */
+.hero { position: relative; isolation: isolate; overflow: hidden; background: #0B0C10; color: #F3F4F8;
+  --fg: #F3F4F8; --mut: #A3A8B6; --line: rgba(255,255,255,.12); --bg2: rgba(255,255,255,.05);
+  margin-top: -67px; padding: calc(67px + clamp(28px, 4vw, 56px)) 0 clamp(40px, 5vw, 72px); }
+.hero-me { min-width: 0; }
+
+/* calm background: two soft, fixed-colour lights that breathe very slowly */
+.hero-glow { position: absolute; inset: 0; z-index: -2; pointer-events: none; }
+.hero-glow i { position: absolute; border-radius: 50%; filter: blur(110px); }
+.hero-glow .g1 { width: 52vw; height: 52vw; max-width: 820px; max-height: 820px; left: -14%; top: -30%; background: #2F4FB8; opacity: .5; animation: breathe 22s ease-in-out infinite alternate; }
+.hero-glow .g2 { width: 40vw; height: 40vw; max-width: 620px; max-height: 620px; right: -10%; bottom: -35%; background: #5A3FA8; opacity: .36; animation: breathe 28s ease-in-out infinite alternate-reverse; }
+.hero-glow .g3 { display: none; }
+@keyframes breathe { from { transform: translate(0, 0) scale(1); } to { transform: translate(3vw, 4vh) scale(1.08); } }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .45;
+  background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px); background-size: 26px 26px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 85%); mask-image: linear-gradient(to bottom, #000 30%, transparent 85%); }
+/* hovering a project in the reel fades its artwork in behind everything, very dim */
+.hero-art { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.hero-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; filter: saturate(.7); transform: scale(1.04);
+  transition: opacity 1s ease, transform 6s ease; }
+.hero-art img.on { opacity: .16; transform: scale(1); }
+.hero-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0B0C10 20%, rgba(11,12,16,.6) 60%, #0B0C10); }
+
+.hello { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 14px; padding: 7px 14px 7px 12px; border-radius: 999px;
+  font-size: 14px; font-weight: 500; color: #DADDE6; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); line-height: 1.35; }
+.hello .dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #3DDC84; animation: ping 2.4s ease-out infinite; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(61,220,132,.55); } 70%, 100% { box-shadow: 0 0 0 9px rgba(61,220,132,0); } }
+
+.hero h1 { font-family: var(--display); font-weight: 800; font-stretch: 122%; white-space: nowrap;
+  font-size: clamp(40px, 8.6vw, 132px); line-height: 1; letter-spacing: -0.02em; margin: 0 0 clamp(18px, 2.2vw, 30px); }
+.hero h1 .name span { display: inline-block; }
+.js .hero h1 .name span { animation: rise .9s var(--ease) both; animation-delay: calc(var(--i) * 38ms + 80ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(.45em) rotate(4deg); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+
+.hero .tagline { color: #fff; margin-top: 4px; }
+.hero .tagline em { color: #8FA8FF; }
+.hero .bio { color: #C9CCD6; margin-bottom: 26px; }
+.js .hero .hello, .js .hero .tagline, .js .hero .bio, .js .hero .actions, .js .hero .glance, .js .hero .reel { animation: fadeup .8s var(--ease) both; }
+.js .hero .tagline { animation-delay: .45s; } .js .hero .bio { animation-delay: .55s; } .js .hero .actions { animation-delay: .65s; }
+.js .hero .glance { animation-delay: .5s; } .js .hero .reel { animation-delay: .8s; }
+@keyframes fadeup { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+.hero .btn { background: #fff; color: #0B0C10; border-color: #fff; }
+.hero .btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.3); }
+.hero .btn.ghost:hover { border-color: #fff; }
+
+.hero .hero-grid { align-items: end; }
+.hero .glance { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.12); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); padding: 18px 22px 8px; }
+.hero .glance h2 { margin-bottom: 6px; }
+.hero .glance dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; }
+.hero .glance .row { grid-column: 1 / -1; padding: 9px 0; }
+.hero .glance .row.half { grid-column: auto; }
+.hero .glance dd { font-size: 15px; } .hero .glance dd small { font-size: 13px; }
+.hero .glance svg { stroke: #fff; opacity: .85; }
+.hero .glance .me { border-color: rgba(255,255,255,.8); }
+
+/* the reel: a real horizontal scroller. It drifts on its own; hover, drag, swipe, trackpad or the arrows take over */
+.hero .reel { margin-top: 34px; }
+.reel-head { display: flex; align-items: center; gap: 12px; font-size: 13px; color: #A3A8B6; margin-bottom: 10px; }
+.reel-head span { text-transform: uppercase; letter-spacing: .12em; font-weight: 600; margin-right: auto; }
+.reel-head a { color: #DADDE6; }
+.reel-arrow { width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.04); color: #fff;
+  display: inline-grid; place-items: center; cursor: pointer; padding: 0; transition: background-color .2s, border-color .2s; }
+.reel-arrow:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.4); }
+.reel-arrow svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.reel-view { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; cursor: grab;
+  -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); mask-image: linear-gradient(to right, #000 85%, transparent); }
+.reel-view::-webkit-scrollbar { display: none; }
+.reel-view.dragging { cursor: grabbing; }
+.reel-view.dragging .reel-item { pointer-events: none; }
+.reel-track { display: flex; gap: 14px; width: max-content; padding: 2px 0 4px; }
+.reel-item { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; padding: 6px 16px 6px 6px; border-radius: 12px;
+  background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); transition: background-color .25s, border-color .25s, transform .25s var(--ease); user-select: none; -webkit-user-drag: none; }
+.reel-item img { width: 80px; height: 48px; object-fit: cover; border-radius: 8px; filter: saturate(.75) brightness(.85); transition: filter .25s; -webkit-user-drag: none; pointer-events: none; }
+.reel-item span { display: flex; flex-direction: column; font-size: 13px; line-height: 1.35; color: #A3A8B6; white-space: nowrap; }
+.reel-item b { font-size: 15px; color: #fff; font-weight: 600; }
+.reel-item:hover, .reel-item:focus-visible { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.2); transform: translateY(-2px); }
+.reel-item:hover img, .reel-item:focus-visible img { filter: none; }
+
+/* header sits on the dark stage while the hero is on screen */
+.top { transition: background-color .5s var(--ease), color .5s var(--ease), border-color .5s; }
+body.at-hero .top { background: rgba(11,12,16,.35); color: #F3F4F8; border-bottom-color: rgba(255,255,255,.08); }
+body.at-hero .top .brand span { color: #A3A8B6; }
+body.at-hero .top .nav .btn { background: #fff; color: #0B0C10; border-color: #fff; }
+
+@media (max-width: 980px) { .hero h1 { font-size: clamp(28px, 9.4vw, 90px); } .hero-glow .g1 { width: 90vw; height: 90vw; } }
+@media (max-width: 560px) { .hero .glance dl { grid-template-columns: 1fr; } .hero .glance .row.half { grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) { .reel-item[aria-hidden="true"] { display: none; } .hero-art { display: none; } }
+
+/* language switch, top right */
+.nav a.lang { display: inline-grid; place-items: center; min-width: 40px; height: 36px; padding: 0 10px; border-radius: 999px;
+  border: 1.5px solid var(--line); font: 700 13px/1 var(--body); letter-spacing: .06em; text-decoration: none; margin-left: -8px; }
+.nav a.lang:hover { border-color: var(--fg); text-decoration: none; }
+body.at-hero .top .nav a.lang { border-color: rgba(255,255,255,.3); color: #fff; }
+body.at-hero .top .nav a.lang:hover { border-color: #fff; }
+@media (max-width: 980px) { .nav a.lang { display: inline-grid !important; margin-left: 0; } }
+/* slides keep their 16:9 shape on smaller screens, so the main image is never cut */
+@media (max-width: 980px) {
+  .bento { grid-auto-rows: auto; }
+  .bento > button, .bento > .vtile { aspect-ratio: 16 / 9; }
+  .bento > button:first-child, .bento > .vtile { grid-row: auto; }
+}
+/* small screens: keep the header on one line */
+.brand b, .nav .btn { white-space: nowrap; }
+@media (max-width: 480px) {
+  .brand b { font-size: 16px; }
+  .nav { gap: 10px; }
+  .nav .btn { padding: 8px 12px; font-size: 13px; }
+}
